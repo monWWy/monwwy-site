@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru" data-season="winter">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d14">
+  <title>monwwy — сайты и лендинги под ключ</title>
+  <meta name="description" content="Разработка лендингов, сайтов-визиток и небольших интернет-магазинов. Понятный процесс, адаптивный дизайн и связь напрямую с исполнителем.">
+  <meta property="og:title" content="monwwy — сайты под ключ">
+  <meta property="og:description" content="Лендинги, сайты-визитки и небольшие магазины. Обсудим ваш проект в Telegram.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#101820; --surface:#18232d; --surface-2:#202e39; --ink:#f4f8fa;
+      --muted:#a8b8c2; --line:rgba(190,215,225,.15); --accent:#70d6b3;
+      --accent-2:#f3a6b8; --shadow:0 24px 80px rgba(0,0,0,.28);
+      --header:rgba(16,24,32,.82);
+      --season-glow:radial-gradient(ellipse at 12% 8%,rgba(112,214,179,.16),transparent 34%),
+        radial-gradient(ellipse at 88% 28%,rgba(243,166,184,.10),transparent 30%);
+    }
+    :root[data-season="summer"] {
+      color-scheme:dark;
+      --bg:#101b20; --surface:#17272b; --surface-2:#20383a; --ink:#f7fbf5;
+      --muted:#b2c5bd; --line:rgba(200,230,210,.16); --accent:#ffd166;
+      --accent-2:#55d6be; --shadow:0 24px 80px rgba(0,0,0,.28);
+      --header:rgba(16,27,32,.82);
+      --season-glow:radial-gradient(ellipse at 12% 8%,rgba(255,209,102,.19),transparent 36%),
+        radial-gradient(ellipse at 88% 28%,rgba(85,214,190,.13),transparent 32%);
+    }
+    :root[data-season="autumn"] {
+      color-scheme:dark;
+      --bg:#1b1512; --surface:#292019; --surface-2:#38291f; --ink:#fff5e9;
+      --muted:#c5b2a1; --line:rgba(235,190,150,.16); --accent:#f29e4c;
+      --accent-2:#d96c42; --shadow:0 24px 80px rgba(0,0,0,.32);
+      --header:rgba(27,21,18,.84);
+      --season-glow:radial-gradient(ellipse at 12% 8%,rgba(242,158,76,.18),transparent 36%),
+        radial-gradient(ellipse at 88% 28%,rgba(217,108,66,.12),transparent 32%);
+    }
+    :root[data-season="winter"] {
+      color-scheme:dark;
+      --bg:#101722; --surface:#182536; --surface-2:#22344a; --ink:#f1f7ff;
+      --muted:#aabbd0; --line:rgba(180,210,245,.17); --accent:#8dc8ff;
+      --accent-2:#c1e8ff; --shadow:0 24px 80px rgba(0,0,0,.32);
+      --header:rgba(16,23,34,.84);
+      --season-glow:radial-gradient(ellipse at 12% 8%,rgba(141,200,255,.18),transparent 36%),
+        radial-gradient(ellipse at 88% 28%,rgba(193,232,255,.12),transparent 32%);
+    }
+    :root[data-season="spring"] {
+      color-scheme:dark;
+      --bg:#141b19; --surface:#1d2924; --surface-2:#29392f; --ink:#f4fff7;
+      --muted:#b1c6b7; --line:rgba(185,230,195,.16); --accent:#9be2a7;
+      --accent-2:#f0a9c5; --shadow:0 24px 80px rgba(0,0,0,.28);
+      --header:rgba(20,27,25,.84);
+      --season-glow:radial-gradient(ellipse at 12% 8%,rgba(155,226,167,.18),transparent 36%),
+        radial-gradient(ellipse at 88% 28%,rgba(240,169,197,.12),transparent 32%);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",sans-serif;transition:background .25s,color .25s}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--season-glow)}
+    a{color:inherit}
+    button{font:inherit}
+    :focus-visible{outline:3px solid var(--accent-2);outline-offset:4px}
+    .wrap{width:min(1120px,calc(100% - 44px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:var(--header);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font:800 21px Manrope,sans-serif;letter-spacing:-1.2px;text-decoration:none}
+    .logo span{color:var(--accent)}
+    nav{display:flex;align-items:center;gap:28px}
+    nav a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
+    nav a:hover{color:var(--ink)}
+    .header-right{display:flex;align-items:center;gap:14px}
+    .theme{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
+    .menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+    .hero{min-height:610px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:64px;padding:84px 0 100px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--accent-2);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+    .eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-1.5px}
+    h1{max-width:720px;margin:20px 0;font-size:clamp(42px,6.1vw,72px);line-height:1.04;font-weight:800}
+    h1 em{font-style:normal;color:var(--accent)}
+    .lead{max-width:570px;color:var(--muted);font-size:18px;line-height:1.8;margin-bottom:32px}
+    .actions{display:flex;flex-wrap:wrap;gap:13px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:14px 21px;border-radius:12px;background:var(--accent);color:white;text-decoration:none;font-weight:700;border:1px solid transparent;transition:transform .2s,filter .2s,background .2s}
+    .btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+    .btn.secondary{background:var(--surface);border-color:var(--line);color:var(--ink)}
+    .btn svg{width:17px;height:17px}
+    .hero-art{position:relative;min-width:0}
+    .glow{position:absolute;inset:12% 4%;background:linear-gradient(135deg,rgba(139,124,255,.28),rgba(82,224,196,.18));filter:blur(65px);border-radius:50%}
+    .mock-window{position:relative;padding:13px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));box-shadow:var(--shadow);transform:rotate(2deg)}
+    .mock-inner{overflow:hidden;border-radius:13px;background:#101722;color:#f5f7ff;min-height:340px}
+    .mock-top{height:38px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.09)}
+    .dot{width:8px;height:8px;border-radius:50%;background:#ff6b75}.dot:nth-child(2){background:#ffc65c}.dot:nth-child(3){background:#54d6a5}
+    .mock-content{padding:27px 25px 24px}
+    .mock-label{font-size:9px;letter-spacing:2px;color:#8f9bb0;text-transform:uppercase}
+    .mock-title{font:800 clamp(23px,3vw,34px)/1.12 Manrope;margin:13px 0;color:#fff;max-width:280px}
+    .mock-copy{font-size:11px;color:#aab5c7;max-width:235px;line-height:1.7}
+    .mock-pill{display:inline-block;margin-top:17px;padding:9px 13px;border-radius:7px;background:#8b7cff;font-size:10px;font-weight:700}
+    .mock-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
+    .mock-card{height:77px;border:1px solid rgba(255,255,255,.10);border-radius:8px;background:linear-gradient(135deg,#202c40,#172131)}
+    .mock-card:nth-child(2){background:linear-gradient(135deg,#273b3b,#172b30)}
+    .floating-tag{position:absolute;right:-20px;bottom:35px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);font-size:12px;font-weight:700}
+    .floating-tag b{color:var(--accent-2)}
+    .trust-row{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;color:var(--muted);font-size:12px}
+    .trust-row span{display:flex;align-items:center;gap:7px}
+    .trust-row b{color:var(--accent-2);font-size:15px}
+    section{padding:94px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+    .section-head h2{max-width:620px;margin:12px 0 0;font-size:clamp(30px,4vw,46px);line-height:1.12}
+    .section-note{max-width:330px;margin:0;color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{position:relative;min-height:230px;padding:25px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--surface),var(--surface-2));transition:transform .22s,border-color .22s,box-shadow .22s}
+    .card:hover{transform:translateY(-5px);border-color:rgba(139,124,255,.55);box-shadow:0 18px 45px rgba(0,0,0,.12)}
+    .card-icon{width:43px;height:43px;display:grid;place-items:center;margin-bottom:25px;border-radius:12px;background:rgba(139,124,255,.13);color:var(--accent);font-size:20px}
+    .card h3{font-size:17px;letter-spacing:-.4px;margin-bottom:9px}
+    .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+    .step{padding:27px 23px;background:var(--surface);border-right:1px solid var(--line)}
+    .step:last-child{border:0}
+    .step-num{font:800 30px Manrope;color:var(--accent);margin-bottom:28px}
+    .step h3{font-size:16px;letter-spacing:-.4px;margin-bottom:9px}
+    .step p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .benefit{display:flex;gap:14px}
+    .check{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(82,224,196,.12);color:var(--accent-2);font-weight:800}
+    .benefit h3{font-size:15px;letter-spacing:-.3px;margin:2px 0 7px}
+    .benefit p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    .faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px}
+    .faq h2{font-size:clamp(30px,4vw,44px);line-height:1.12;margin:12px 0}
+    .faq-intro{color:var(--muted);font-size:14px}
+    details{padding:19px 0;border-bottom:1px solid var(--line)}
+    summary{cursor:pointer;list-style:none;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:20px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font-size:21px;color:var(--accent);line-height:1}
+    details[open] summary::after{content:"−"}
+    details p{margin:12px 35px 0 0;color:var(--muted);font-size:14px}
+    .contact{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:35px;padding:55px;border-radius:24px;background:linear-gradient(115deg,#6555e8,#8275ff 58%,#4bbcae);color:#fff}
+    .contact::after{content:"";position:absolute;width:340px;height:340px;right:9%;top:-220px;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.05),0 0 0 75px rgba(255,255,255,.04)}
+    .contact-copy{position:relative;z-index:1;max-width:610px}
+    .contact .eyebrow{color:rgba(255,255,255,.8)}
+    .contact h2{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:13px 0}
+    .contact p{margin:0;color:rgba(255,255,255,.83);font-size:15px}
+    .contact-links{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .contact .btn{position:relative;z-index:1;white-space:nowrap;background:#fff;color:#252044;border:1px solid rgba(255,255,255,.9)}
+    .contact .btn.social-btn{background:#fff;color:#252044;border-color:#fff}
+    .contact .btn.social-btn:hover{background:#f0efff}
+    /* The intentionally "broken" GitHub button: suspended from one tiny pin. */
+    .contact .btn.broken-btn{
+      isolation:isolate;background:#090b10;color:#fff;border:1px solid #252a35;
+      transform-origin:50% -17px;animation:broken-swing 3.8s ease-in-out infinite;
+      box-shadow:0 7px 18px rgba(0,0,0,.24);overflow:visible
+    }
+    .contact .btn.broken-btn::before{
+      content:"";position:absolute;z-index:2;left:50%;top:-19px;width:7px;height:7px;
+      border-radius:50%;background:#e8e8ed;transform:translateX(-50%);
+      box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 9px rgba(255,255,255,.65)
+    }
+    .contact .btn.broken-btn::after{
+      content:"";position:absolute;z-index:-1;right:9px;top:-8px;width:3px;height:3px;
+      border-radius:50%;background:#fff;opacity:0;
+      box-shadow:8px -9px 0 0 #fff,14px 1px 0 0 #d9d9e2,-5px -13px 0 0 #fff;
+      animation:sparks 2.7s linear infinite
+    }
+    .contact .btn.broken-btn:hover{filter:brightness(1.2)}
+    @keyframes broken-swing{
+      0%,100%{transform:rotate(-4deg);background:#090b10}
+      18%{transform:rotate(3deg);background:#090b10}
+      22%{background:#555963}
+      25%{background:#090b10}
+      48%{transform:rotate(-2deg);background:#090b10}
+      52%{background:#686c75}
+      55%{background:#090b10}
+      76%{transform:rotate(4deg);background:#090b10}
+    }
+    @keyframes sparks{
+      0%,58%,100%{opacity:0;transform:translate(0,0) scale(.5)}
+      62%{opacity:1}
+      78%{opacity:.8;transform:translate(10px,-17px) scale(1)}
+      90%{opacity:0;transform:translate(17px,-27px) scale(.3)}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .contact .btn.broken-btn,.contact .btn.broken-btn::after{animation:none}
+    }
+
+    /* Winter snow accents (shown only when the winter season is active) */
+    :root[data-season="winter"] body{overflow-x:clip}
+    :root[data-season="winter"] .card{
+      --cap-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 38' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='38'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23f2f8fe'/%3E%3Cstop offset='1' stop-color='%23c9dcef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M56 5C44 3 34 2 24 5C14 7 7 11 4 17C2 21 2 25 4 27C10 26 14 23 22 22C32 21 40 23 48 21L56 21Z'/%3E%3Cpath fill='%23fff' opacity='.85' d='M54 6C44 4 34 4 26 6C20 8 15 10 12 13C18 9 26 8 34 7C42 6 48 7 54 7Z'/%3E%3C/svg%3E");
+      --cap-ld:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 38' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='38'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23f2f8fe'/%3E%3Cstop offset='1' stop-color='%23c9dcef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M56 5C44 2 33 1 23 4C13 7 6 11 3 17C0 22 0 28 1 33C2 37 7 37 8 33C9 30 9 27 12 26C16 24 20 23 26 22C34 21 41 23 48 21L56 21Z'/%3E%3Cpath fill='%23fff' opacity='.85' d='M54 6C44 4 34 4 26 6C20 8 15 10 12 13C18 9 26 8 34 7C42 6 48 7 54 7Z'/%3E%3C/svg%3E");
+      --cap-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 38' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='38'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23f2f8fe'/%3E%3Cstop offset='1' stop-color='%23c9dcef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath transform='translate(56 0) scale(-1 1)' fill='url(%23g)' d='M56 5C44 3 34 2 24 5C14 7 7 11 4 17C2 21 2 25 4 27C10 26 14 23 22 22C32 21 40 23 48 21L56 21Z'/%3E%3Cpath transform='translate(56 0) scale(-1 1)' fill='%23fff' opacity='.85' d='M54 6C44 4 34 4 26 6C20 8 15 10 12 13C18 9 26 8 34 7C42 6 48 7 54 7Z'/%3E%3C/svg%3E");
+      --cap-rd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 38' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='38'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23f2f8fe'/%3E%3Cstop offset='1' stop-color='%23c9dcef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath transform='translate(56 0) scale(-1 1)' fill='url(%23g)' d='M56 5C44 2 33 1 23 4C13 7 6 11 3 17C0 22 0 28 1 33C2 37 7 37 8 33C9 30 9 27 12 26C16 24 20 23 26 22C34 21 41 23 48 21L56 21Z'/%3E%3Cpath transform='translate(56 0) scale(-1 1)' fill='%23fff' opacity='.85' d='M54 6C44 4 34 4 26 6C20 8 15 10 12 13C18 9 26 8 34 7C42 6 48 7 54 7Z'/%3E%3C/svg%3E");
+      --cap-m1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 38' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='38'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23f2f8fe'/%3E%3Cstop offset='1' stop-color='%23c9dcef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 5C20 2 35 1 55 4C75 7 90 0 115 3C140 6 160 1 180 3C190 4 196 5 200 5L200 21C185 23 170 20 150 22C125 24 110 20 85 22C60 24 40 20 20 22C10 23 4 21 0 21Z'/%3E%3Cpath fill='%23fff' opacity='.9' d='M6 6C25 3 40 3 55 6C75 9 92 3 115 5C140 7 160 3 194 6C160 5 140 9 115 8C92 7 75 11 55 8C40 6 25 6 6 6Z'/%3E%3C/svg%3E");
+      --cap-m2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 38' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='38'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23f2f8fe'/%3E%3Cstop offset='1' stop-color='%23c9dcef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 5C14 3 30 0 48 3C66 6 78 2 98 1C120 0 136 5 156 4C174 3 188 6 200 5L200 21C188 22 176 20 164 22C150 24 146 23 140 25C136 29 129 30 126 26C123 23 116 22 104 22C84 21 64 24 44 22C26 20 12 22 0 21Z'/%3E%3Cpath fill='%23fff' opacity='.9' d='M6 6C22 3 34 2 48 5C66 8 80 4 98 3C120 2 136 7 156 6C172 5 186 7 194 6C176 8 160 9 140 8C120 7 110 5 98 6C80 7 66 10 48 7C32 5 20 6 6 6Z'/%3E%3C/svg%3E");
+      --cap-left:var(--cap-l);--cap-right:var(--cap-r);--cap-mid:var(--cap-m1);
+    }
+    :root[data-season="winter"] .card:nth-child(4n+1){--cap-left:var(--cap-ld)}
+    :root[data-season="winter"] .card:nth-child(4n+2){--cap-right:var(--cap-rd);--cap-mid:var(--cap-m2)}
+    :root[data-season="winter"] .card:nth-child(4n+3){--cap-mid:var(--cap-m2)}
+    :root[data-season="winter"] .card:nth-child(4n+4){--cap-left:var(--cap-ld);--cap-right:var(--cap-rd)}
+    :root[data-season="winter"] .card::before{
+      content:"";position:absolute;z-index:2;left:-4px;right:-4px;top:-11px;height:38px;pointer-events:none;
+      background:var(--cap-left) left top/56px 100% no-repeat,var(--cap-right) right top/56px 100% no-repeat,
+        var(--cap-mid) 46px top/calc(100% - 92px) 100% no-repeat;
+      filter:drop-shadow(0 3px 3px rgba(4,14,30,.32)) drop-shadow(0 0 5px rgba(205,228,250,.18));
+    }
+    .winter-finale{display:none}
+    :root[data-season="winter"] .winter-finale{
+      display:block;position:relative;width:100vw;height:230px;margin:12px 0 0 calc(50% - 50vw);
+      overflow:hidden;isolation:isolate;
+      background:linear-gradient(180deg,transparent 0%,rgba(190,218,244,.03) 40%,rgba(210,232,250,.10) 100%);
+    }
+    .winter-drifts{position:absolute;z-index:1;left:0;bottom:0;width:100%;height:100%;display:block}
+    .snowman{position:absolute;z-index:2;right:clamp(35px,12vw,180px);bottom:74px;width:92px;height:130px}
+    .snowman::after{content:"";position:absolute;z-index:5;left:-26px;right:-26px;bottom:-13px;height:30px;border-radius:50%;
+      background:radial-gradient(ellipse at 50% 40%,#fff 0 42%,#f6faff 58%,rgba(246,250,255,0) 72%)}
+    .snowman .body{position:absolute;bottom:0;left:8px;width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#fff,#dceaf5);box-shadow:inset -8px -5px 12px rgba(112,145,174,.18),0 5px 12px rgba(30,50,70,.12)}
+    .snowman .head{position:absolute;bottom:66px;left:23px;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#fff,#e1edf7);box-shadow:inset -5px -4px 9px rgba(112,145,174,.16)}
+    .snowman .eyes{position:absolute;z-index:3;bottom:94px;left:35px;width:5px;height:5px;border-radius:50%;background:#26384b;box-shadow:18px 0 #26384b}
+    .snowman .nose{position:absolute;z-index:3;bottom:84px;left:42px;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:17px solid #ed994d}
+    .snowman .scarf{position:absolute;z-index:3;bottom:67px;left:21px;width:52px;height:9px;border-radius:5px;background:#7db9e8;transform:rotate(4deg);box-shadow:8px 8px 0 -2px #7db9e8}
+    .snowman .buttons{position:absolute;z-index:3;bottom:39px;left:43px;width:6px;height:6px;border-radius:50%;background:#536b83;box-shadow:0 16px #536b83}
+    .snowman .hat{position:absolute;z-index:4;bottom:108px;left:27px;width:40px;height:9px;border-radius:3px;background:#34485d}
+    .snowman .hat::before{content:"";position:absolute;left:8px;bottom:7px;width:24px;height:22px;border-radius:4px 4px 0 0;background:#34485d}
+    :root.effects-off .winter-finale{display:none!important}
+    /* Footer sits on the snow: full-width snow background and black text */
+    :root[data-season="winter"]:not(.effects-off) footer{position:relative;z-index:0;color:#000;padding-bottom:calc(38px + env(safe-area-inset-bottom,0px))}
+    :root[data-season="winter"]:not(.effects-off) footer::before{
+      content:"";position:absolute;z-index:-1;top:-2px;bottom:0;left:calc(50% - 50vw);width:100vw;
+      background:linear-gradient(180deg,#eef5fb 0%,#e6eff8 60%,#dde8f4 100%);
+    }
+    :root[data-season="winter"]:not(.effects-off) footer a{color:#000}
+    :root[data-season="winter"]:not(.effects-off) footer a:hover{color:#000;text-decoration:underline}
+    @media(max-width:600px){.winter-finale{height:180px!important}.snowman{transform:scale(.82);transform-origin:bottom right;right:42px;bottom:57px}}
+
+    footer{display:flex;justify-content:space-between;gap:20px;padding:28px 0 38px;color:var(--muted);font-size:12px}
+    footer a{color:var(--muted);text-decoration:none}
+    footer a:hover{color:var(--ink)}
+    .reveal{opacity:1;transform:none;transition:opacity .6s,transform .6s}
+    .reveal.visible{opacity:1;transform:none}
+    .season-tree{
+      position:fixed;z-index:-1;pointer-events:none;inset:-8% -10% 0 auto;
+      width:min(88vw,1050px);height:112vh;opacity:.13;color:var(--accent);
+      filter:blur(19px);transform:scale(1.12);transition:color .8s,opacity .8s;
+      overflow:hidden
+    }
+    .season-tree svg{width:100%;height:100%}
+    :root[data-season="summer"] .season-tree{color:#77c96b;opacity:.18}
+    :root[data-season="autumn"] .season-tree{color:#d97935;opacity:.19}
+    :root[data-season="winter"] .season-tree{color:#91bde8;opacity:.15}
+    :root[data-season="spring"] .season-tree{color:#8fce91;opacity:.17}
+    #seasonFx{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
+    .effects-toggle{margin-left:7px;cursor:pointer}
+    :root.effects-off .season-tree,:root.effects-off #seasonFx{display:none!important}
+
+    @media(max-width:900px){
+      .hero{gap:35px;min-height:auto;padding:75px 0 85px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .process{grid-template-columns:repeat(2,1fr)}
+      .step:nth-child(2){border-right:0}
+      .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .benefits{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:680px){
+      .wrap{width:min(100% - 34px,560px)}
+      header{height:68px}
+      .menu-btn{display:block}
+      nav{display:none;position:absolute;top:68px;left:0;right:0;padding:16px 22px 22px;background:var(--header);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+      nav.open{display:flex}
+      nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+      nav a:last-child{border:0}
+      .hero{grid-template-columns:1fr;padding:65px 0 75px;gap:48px}
+      h1{font-size:clamp(39px,12vw,57px)}
+      .lead{font-size:16px}
+      .hero-art{max-width:480px;margin:auto;width:calc(100% - 12px)}
+      .mock-inner{min-height:300px}
+      .floating-tag{right:-10px}
+      section{padding:72px 0}
+      .section-head{display:block}
+      .section-note{margin-top:14px}
+      .grid{gap:11px}
+      .card{padding:19px;min-height:215px}
+      .card-icon{margin-bottom:19px}
+      .process{grid-template-columns:1fr}
+      .step{border-right:0;border-bottom:1px solid var(--line)!important}
+      .step:last-child{border-bottom:0!important}
+      .step-num{margin-bottom:13px}
+      .benefits{grid-template-columns:1fr;gap:22px}
+      .faq{grid-template-columns:1fr;gap:22px}
+      .contact{display:block;padding:34px 25px}
+      .contact-links{margin-top:25px}
+      .contact .btn{margin-top:0}
+      footer{flex-direction:column}
+    }
+    @media(max-width:390px){.grid{grid-template-columns:1fr}.card{min-height:0}.actions .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="season-tree" aria-hidden="true">
+    <svg viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M470 1120 C445 900 500 760 455 575 C420 420 480 260 445 80" stroke-width="42"/>
+        <path d="M455 650 C330 560 245 440 150 280 M460 520 C590 410 670 290 755 135 M455 390 C350 315 300 220 270 95 M470 780 C600 690 710 610 835 470" stroke-width="22"/>
+        <path d="M330 470 C270 390 225 345 180 320 M590 410 C640 335 700 280 745 250 M350 300 C320 235 315 175 320 125 M650 660 C700 585 760 545 815 520" stroke-width="10"/>
+      </g>
+      <g fill="currentColor">
+        <ellipse cx="160" cy="250" rx="150" ry="125"/><ellipse cx="330" cy="140" rx="155" ry="130"/>
+        <ellipse cx="520" cy="180" rx="175" ry="145"/><ellipse cx="735" cy="250" rx="165" ry="140"/>
+        <ellipse cx="265" cy="410" rx="170" ry="130"/><ellipse cx="640" cy="430" rx="185" ry="145"/>
+        <ellipse cx="445" cy="330" rx="180" ry="150"/>
+      </g>
+    </svg>
+  </div>
+  <canvas id="seasonFx" aria-hidden="true"></canvas>
+  <div class="topbar">
+    <div class="wrap">
+      <header>
+        <a class="logo" href="#top" aria-label="monwwy — на главную">monwwy<span>.</span></a>
+        <nav id="mainNav" aria-label="Основная навигация">
+          <a href="#services">Услуги</a>
+          <a href="#process">Этапы работы</a>
+          <a href="#about">Преимущества</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+        <div class="header-right">
+          <button class="theme" id="themeBtn" type="button" aria-label="Сменить сезон" title="Сменить сезон">❄️</button>
+          <button class="theme effects-toggle" id="effectsBtn" type="button" aria-label="Выключить эффекты" title="Эффекты включены">✨</button>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <main id="top">
+    <div class="wrap">
+      <section class="hero" style="border:0">
+        <div class="hero-copy">
+          <div class="eyebrow">Разработка сайтов</div>
+          <h1>Ваш проект.<br><em>Сильный сайт.</em></h1>
+          <p class="lead">Создаю лендинги, сайты-визитки и небольшие интернет-магазины. Продумываю структуру, оформление и удобство — от первого экрана до заявки.</p>
+          <div class="actions">
+            <a class="btn" href="https://t.me/monwwy_dev" target="_blank" rel="noopener noreferrer">Обсудить проект <span aria-hidden="true">↗</span></a>
+            <a class="btn secondary" href="#services">Посмотреть услуги</a>
+          </div>
+          <div class="trust-row">
+            <span><b>✳</b> Адаптация под смартфоны</span>
+            <span><b>✳</b> Понятные этапы</span>
+            <span><b>✳</b> Связь напрямую</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Декоративный макет сайта">
+          <div class="glow"></div>
+          <div class="mock-window">
+            <div class="mock-inner">
+              <div class="mock-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+              <div class="mock-content">
+                <div class="mock-label">Digital experience / 2026</div>
+                <div class="mock-title">Идеи становятся проектами.</div>
+                <p class="mock-copy">Современный дизайн, понятная структура и внимание к деталям.</p>
+                <span class="mock-pill">Начать проект ↗</span>
+                <div class="mock-cards"><div class="mock-card"></div><div class="mock-card"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-tag"><b>✦</b> Дизайн + разработка</div>
+        </div>
+      </section>
+
+      <section id="services" class="reveal">
+        <div class="section-head">
+          <div><div class="eyebrow">Что я делаю</div><h2>Сайт под задачу,<br>а не просто для галочки</h2></div>
+          <p class="section-note">Подберём формат под ваш продукт, аудиторию и цели. Объём работ и стоимость согласуем до старта.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-icon">↗</div><h3>Лендинг</h3><p>Одностраничный сайт для презентации товара или услуги и получения заявок.</p></article>
+          <article class="card"><div class="card-icon">▤</div><h3>Сайт-визитка</h3><p>Компактная презентация компании, специалиста или проекта с важной информацией и контактами.</p></article>
+          <article class="card"><div class="card-icon">▦</div><h3>Небольшой магазин</h3><p>Каталог товаров, карточки и удобный способ оформить заказ. Функции определим под ваш сценарий.</p></article>
+          <article class="card"><div class="card-icon">⌘</div><h3>Доработка сайта</h3><p>Обновление отдельных блоков, исправление ошибок, улучшение адаптива и визуального оформления.</p></article>
+        </div>
+      </section>
+
+      <section id="process" class="reveal">
+        <div class="section-head">
+          <div><div class="eyebrow">Прозрачный процесс</div><h2>От идеи до публикации</h2></div>
+          <p class="section-note">Вы понимаете, что происходит на каждом этапе, какие материалы нужны и когда будет готов результат.</p>
+        </div>
+        <div class="process">
+          <article class="step"><div class="step-num">01</div><h3>Обсуждаем задачу</h3><p>Вы рассказываете о проекте, аудитории и пожеланиях. Уточняем необходимые функции.</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Согласуем план</h3><p>Определяем состав работ, стоимость и сроки до начала разработки.</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Создаю сайт</h3><p>Показываю промежуточный результат, собираю обратную связь и вношу согласованные правки.</p></article>
+          <article class="step"><div class="step-num">04</div><h3>Публикуем</h3><p>Проверяю отображение на разных экранах и помогаю разместить готовый сайт в интернете.</p></article>
+        </div>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="section-head">
+          <div><div class="eyebrow">Почему удобно</div><h2>Внимание к деталям<br>на каждом шаге</h2></div>
+        </div>
+        <div class="benefits">
+          <article class="benefit"><span class="check">✓</span><div><h3>Адаптивная вёрстка</h3><p>Учитываю смартфоны, планшеты и большие экраны — без неудобного горизонтального скролла.</p></div></article>
+          <article class="benefit"><span class="check">✓</span><div><h3>Прямое общение</h3><p>Обсуждаете задачу непосредственно с исполнителем, без лишних посредников.</p></div></article>
+          <article class="benefit"><span class="check">✓</span><div><h3>Понятная стоимость</h3><p>Сначала согласуем объём работ и цену. Дополнительные задачи обсуждаем отдельно.</p></div></article>
+          <article class="benefit"><span class="check">✓</span><div><h3>Дизайн под проект</h3><p>Подбираю визуальное направление с учётом вашей сферы, материалов и пожеланий.</p></div></article>
+          <article class="benefit"><span class="check">✓</span><div><h3>Контроль процесса</h3><p>Показываю ход работы и согласовываю важные решения, а не пропадаю до сдачи.</p></div></article>
+          <article class="benefit"><span class="check">✓</span><div><h3>Помощь с запуском</h3><p>Помогаю разместить готовую страницу и разобраться с базовыми настройками публикации.</p></div></article>
+        </div>
+      </section>
+
+      <section id="faq" class="reveal">
+        <div class="faq">
+          <div><div class="eyebrow">FAQ</div><h2>Частые вопросы</h2><p class="faq-intro">Если не нашли ответ — напишите, обсудим вашу задачу лично.</p></div>
+          <div>
+            <details><summary>Сколько стоит разработка?</summary><p>Стоимость зависит от количества страниц, дизайна и нужных функций. После обсуждения задачи я назову цену до начала работы.</p></details>
+            <details><summary>Сколько времени занимает работа?</summary><p>Срок зависит от объёма проекта и готовности материалов. Конкретную дату согласуем до старта.</p></details>
+            <details><summary>Сайт будет нормально работать на телефоне?</summary><p>Да, адаптация под смартфоны и компьютеры входит в подход к разработке. Перед сдачей проверяю основные размеры экранов.</p></details>
+            <details><summary>Что нужно от меня для начала?</summary><p>Для начала достаточно описать проект и цель сайта. Тексты, фотографии, логотип и примеры понравившегося оформления можно подготовить вместе с планом работ.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="border:0;padding-top:20px">
+        <div class="contact reveal">
+          <div class="contact-copy"><div class="eyebrow">Есть идея?</div><h2>Давайте обсудим ваш проект</h2><p>Напишите, что хотите создать. Обсудим возможное решение, сроки и стоимость.</p></div>
+          <div class="contact-links">
+            <a class="btn" href="https://t.me/monwwy_dev" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            <a class="btn social-btn" href="https://vk.ru/monwwy" target="_blank" rel="noopener noreferrer">ВКонтакте ↗</a>
+            <a class="btn social-btn" href="https://github.com/monWWy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn broken-btn" href="https://scp-wiki.wikidot.com/scp-087" target="_blank" rel="noopener noreferrer" aria-label="Открыть секретную крипипасту">???</a>
+          </div>
+        </div>
+      </section>
+      <div class="winter-finale" aria-hidden="true">
+        <svg class="winter-drifts" viewBox="0 0 1440 230" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="driftBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4e4f3"/><stop offset="1" stop-color="#b9cfe5"/></linearGradient>
+            <linearGradient id="driftMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f9ff"/><stop offset="1" stop-color="#d6e5f3"/></linearGradient>
+            <linearGradient id="driftFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6faff"/><stop offset="1" stop-color="#eef5fb"/></linearGradient>
+            <filter id="driftShade" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="-3" stdDeviation="5" flood-color="#7f9fc2" flood-opacity=".35"/></filter>
+            <filter id="driftGlow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <path fill="#dcebfa" opacity=".35" filter="url(#driftGlow)" d="M0 230V100C140 70 250 80 360 92C470 104 560 70 700 72C840 74 930 100 1060 96C1190 92 1300 70 1440 78V230Z"/>
+          <path fill="url(#driftBack)" d="M0 230V104C140 76 250 84 360 96C470 108 560 76 700 78C840 80 930 104 1060 100C1190 96 1300 76 1440 84V230Z"/>
+          <path fill="url(#driftMid)" filter="url(#driftShade)" d="M0 230V124C90 104 200 98 300 116C420 138 520 148 640 130C760 112 860 106 980 124C1080 140 1180 128 1290 116C1360 108 1410 110 1440 116V230Z"/>
+          <path fill="url(#driftFront)" filter="url(#driftShade)" d="M0 230V158C120 132 240 126 360 148C470 168 560 176 680 162C800 148 880 144 960 148C1030 151 1060 149 1110 148C1200 146 1270 147 1340 151C1385 153 1415 146 1440 140V230Z"/>
+          <path fill="#fff" opacity=".7" d="M70 150C160 134 250 132 340 148C250 140 160 142 70 150ZM760 152C830 146 900 146 960 150C900 150 830 150 760 152Z"/>
+        </svg>
+        <div class="snowman"><div class="body"></div><div class="head"></div><div class="eyes"></div><div class="nose"></div><div class="scarf"></div><div class="buttons"></div><div class="hat"></div></div>
+      </div>
+      <footer><span>© <span id="year"></span> monwwy. Создание сайтов.</span><a href="#top">Наверх ↑</a></footer>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      const menuBtn = document.getElementById('menuBtn');
+      const nav = document.getElementById('mainNav');
+      const seasons = [
+        { id: 'winter', icon: '❄️', name: 'Зима' },
+        { id: 'spring', icon: '🌸', name: 'Весна' },
+        { id: 'summer', icon: '☀️', name: 'Лето' },
+        { id: 'autumn', icon: '🍂', name: 'Осень' }
+      ];
+      let seasonIndex = 0;
+      const storedSeason = (() => {
+        try { return localStorage.getItem('monwwy-season'); }
+        catch { return null; }
+      })();
+      function setSeason(id) {
+        const index = seasons.findIndex(season => season.id === id);
+        seasonIndex = index >= 0 ? index : 0;
+        const season = seasons[seasonIndex];
+        root.dataset.season = season.id;
+        themeBtn.textContent = season.icon;
+        themeBtn.setAttribute('aria-label', `Сейчас ${season.name}. Нажмите, чтобы сменить сезон`);
+        themeBtn.title = `Сезон: ${season.name} · нажмите для смены`;
+        try { localStorage.setItem('monwwy-season', season.id); } catch {}
+      }
+      setSeason(storedSeason || 'winter');
+      const effectsBtn = document.getElementById('effectsBtn');
+      const storedEffects = (() => { try { return localStorage.getItem('monwwy-effects'); } catch { return null; } })();
+      function setEffects(enabled) {
+        root.classList.toggle('effects-off', !enabled);
+        effectsBtn.textContent = enabled ? '✨' : '⏸';
+        effectsBtn.setAttribute('aria-label', enabled ? 'Выключить эффекты' : 'Включить эффекты');
+        effectsBtn.title = enabled ? 'Эффекты включены · выключить' : 'Эффекты выключены · включить';
+        try { localStorage.setItem('monwwy-effects', enabled ? 'on' : 'off'); } catch {}
+      }
+      setEffects(storedEffects !== 'off');
+      effectsBtn.addEventListener('click', () => {
+        setEffects(root.classList.contains('effects-off'));
+      });
+      themeBtn.addEventListener('click', () => {
+        setSeason(seasons[(seasonIndex + 1) % seasons.length].id);
+        makeParticles();
+      });
+
+      menuBtn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        menuBtn.textContent = open ? '✕' : '☰';
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Открыть меню');
+        menuBtn.textContent = '☰';
+      }));
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Seasonal atmosphere: leaves, rain, snow and soft spring sunlight.
+      const canvas = document.getElementById('seasonFx');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let raf = 0;
+      let width = 0, height = 0, dpr = 1;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resizeFx() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        makeParticles();
+      }
+
+      function makeParticles() {
+        const season = root.dataset.season;
+        const count = Math.min(42, Math.max(14, Math.round(width / 18)));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: window.scrollY + Math.random() * height,
+            size: season === 'winter' ? 1.5 + Math.random() * 3.2 : 3 + Math.random() * 5,
+            speed: season === 'autumn' ? 1.8 + Math.random() * 2.4 :
+                   season === 'winter' ? .45 + Math.random() * 1.1 :
+                   .7 + Math.random() * 1.3,
+            drift: (Math.random() - .5) * 1.2,
+            phase: Math.random() * Math.PI * 2,
+            spin: (Math.random() - .5) * .12,
+            rotation: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function drawLeaf(p, color) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.quadraticCurveTo(p.size * 1.45, -p.size * .25, 0, p.size);
+        ctx.quadraticCurveTo(-p.size * 1.2, p.size * .15, 0, -p.size);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderFx(time) {
+        ctx.clearRect(0, 0, width, height);
+        const season = root.dataset.season;
+        if (season !== 'spring') {
+          for (const p of particles) {
+            p.phase += .018;
+            p.x += p.drift + Math.sin(p.phase) * .45;
+            p.y += p.speed;
+            p.rotation += p.spin;
+            if (p.y - window.scrollY > height + 20) { p.y = window.scrollY - 20; p.x = Math.random() * width; }
+            if (p.x < -25) p.x = width + 20;
+            if (p.x > width + 25) p.x = -20;
+
+            if (season === 'summer') {
+              drawLeaf({ ...p, y: p.y - window.scrollY }, 'rgba(126,205,105,.72)');
+            } else if (season === 'autumn') {
+              // Fine rain streaks plus occasional orange leaves.
+              if (p.size > 6.4) {
+                drawLeaf({ ...p, y: p.y - window.scrollY }, 'rgba(226,128,54,.78)');
+              } else {
+                ctx.strokeStyle = 'rgba(169,196,215,.48)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y - window.scrollY);
+                ctx.lineTo(p.x - 2, p.y - window.scrollY + 10 + p.size);
+                ctx.stroke();
+              }
+            } else if (season === 'winter') {
+              ctx.fillStyle = 'rgba(235,246,255,.82)';
+              ctx.beginPath();
+              ctx.arc(p.x, p.y - window.scrollY, p.size * .55, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        raf = requestAnimationFrame(renderFx);
+      }
+
+      resizeFx();
+      window.addEventListener('resize', resizeFx, { passive: true });
+      if (!reducedMotion) {
+        raf = requestAnimationFrame(renderFx);
+      } else {
+        canvas.style.display = 'none';
+      }
+
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        items.forEach(item => observer.observe(item));
+      } else {
+        items.forEach(item => item.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
